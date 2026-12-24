@@ -18,7 +18,7 @@
 
   - name: start mysql
     ansible.builtin.service:
-      name: mysqld
+      name: mysql-server
       state: started
       enabled: yes
 
