@@ -12,7 +12,7 @@
 
   - name: start mysql
     ansible.builtin.service:
-      name: mysql-server
+      name: mysqld
       enabled: yes
 
   - name: connect to mysql server
