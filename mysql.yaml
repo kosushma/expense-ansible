@@ -1,8 +1,27 @@
 - name: mysql configuration
   hosts: mysql
   become: yes
+  vars:
+    mysql_root_password: ExpenseApp@1
+    login_host: mysql.kosushma.online
   tasks:
-  - name: install mysql 
+  - name: install mysql server
     ansible.builtin.package:
      name: mysql-server
      state: present
+
+  - name: start mysql
+    ansible.builtin.service:
+      name: mysql-server
+      enabled: yes
+
+  - name: connect to mysql server
+    community.mysql.mysql.info:
+      login_user: root
+      login_password: "{{ mysql_root_password }}"
+      login_host: "{{ login_host }}"
+    register: mysql_info
+
+  - name: mysql info
+    ansible.builtin.debug:
+      msg: "mysql_info"
