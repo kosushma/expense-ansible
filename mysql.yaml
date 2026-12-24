@@ -29,4 +29,4 @@
 
   - name: setup mysql root password   
     ansible.builtin.command: "mysql_secure_installation --set-root-pass {{ mysql_root_password}}"
-    when: mysql_info.falled is true 
+    when: mysql_info.failed is true 
