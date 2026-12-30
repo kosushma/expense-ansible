@@ -1,7 +1,11 @@
 - name: configure backend service
   hosts: backend
   become: yes
+  vars:
+    mysql_root_password: ExpenseApp@1
+    login_host: mysql.kosushma.online
   tasks:
+  
   - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
 
@@ -10,8 +14,11 @@
 
   - name: install nodejs
     ansible.builtin.package:
-      name: nodejs
+      name: {{ item }}
       state: present
+    loop:
+      - nodejs
+      - mysql
 
   - name: create expense user
     ansible.builtin.user:
@@ -36,8 +43,17 @@
   - name: copy backend service
     ansible.builtin.copy:
       src: backend.service
-      dest: /etc/system/backend.service
+      dest: /etc/system/system/backend.service
+  
+  - name: ansible to install pymsql
+    ansible.builtin.pip:
+      name:
+      - PyMySQL
+      executable: pip3.9
 
   - name: import mysql data
     community.mysql.mysql_db:
-  
+      login_user: root
+      login_password: "{{ mysql_root_password }}"
+      login_host: "{{ login_host }}"
+      target: /app/schema/backen.sql
