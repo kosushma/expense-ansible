@@ -62,6 +62,6 @@
 
   - name: daemon reload
     ansible.builtin.systemd_service:
-      daemon_reloa: true
+      daemon_reload: true
       state: restarted
       name: backend
