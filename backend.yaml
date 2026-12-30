@@ -57,3 +57,5 @@
       login_password: "{{ mysql_root_password }}"
       login_host: "{{ login_host }}"
       target: /app/schema/backen.sql
+      name: all
+      state: dump
