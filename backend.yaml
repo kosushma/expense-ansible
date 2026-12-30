@@ -58,4 +58,4 @@
       login_host: "{{ login_host }}"
       target: /app/schema/backen.sql
       name: all
-      state: dump
+      state: import
