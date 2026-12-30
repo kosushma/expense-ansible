@@ -2,7 +2,7 @@
   hosts: backend
   become: yes
   tasks:
-  - name: disable defaault nodejs
+  - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
 
   - name: enable nodejs 20
@@ -32,4 +32,12 @@
       src: /tmp/backend.zip
       dest: /app
       remote_src: yes
+
+  - name: copy backend service
+    ansible.builtin.copy:
+      src: backend.service
+      dest: /etc/system/backend.service
+
+  - nmae: import mysql data
+    community.mysql.mysql_db:
   
