@@ -38,6 +38,6 @@
       src: backend.service
       dest: /etc/system/backend.service
 
-  - nmae: import mysql data
+  - name: import mysql data
     community.mysql.mysql_db:
   
